@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Todo, TodoCreate, TodoUpdate } from "./types";
 import { useFetchTodos } from "./hooks/useFetchTodos";
+import "./App.css";
 
 function App() {
   const { todos, setTodos, loading, error } = useFetchTodos();
@@ -79,61 +80,41 @@ function App() {
   };
 
   return (
-    <div style={{ maxWidth: "600px", margin: "0 auto", padding: "20px" }}>
+    <div className="app-container">
       <h1>Todo List</h1>
 
       {/* Add new todo */}
-      <div style={{ marginBottom: "20px" }}>
+      <div className="todo-form">
         <input
           type="text"
           value={newTodoTitle}
           onChange={(e) => setNewTodoTitle(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && createTodo()}
           placeholder="Enter new todo..."
-          style={{
-            padding: "8px",
-            width: "70%",
-            marginRight: "10px",
-            fontSize: "14px",
-          }}
+          className="input-text input-new-todo"
         />
-        <button
-          onClick={createTodo}
-          style={{
-            padding: "8px 16px",
-            fontSize: "14px",
-            cursor: "pointer",
-          }}
-        >
+        <button onClick={createTodo} className="btn btn-primary">
           Add
         </button>
       </div>
 
       {/* Todo list */}
-      <div>
-        {loading && <p>Loading todos...</p>}
-        {error && <p style={{ color: "red" }}>Error: {error.message}</p>}
+      <div className="todo-list">
+        {loading && <p className="loading-message">Loading todos...</p>}
+        {error && (
+          <p className="error-message">Error: {error.message}</p>
+        )}
         {!loading && todos.length === 0 ? (
-          <p style={{ color: "#666" }}>No todos yet. Add one above!</p>
+          <p className="empty-state">No todos yet. Add one above!</p>
         ) : (
           todos.map((todo) => (
-            <div
-              key={todo.id}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                padding: "10px",
-                marginBottom: "8px",
-                border: "1px solid #ddd",
-                borderRadius: "4px",
-              }}
-            >
+            <div key={todo.id} className="todo-item">
               {/* Checkbox */}
               <input
                 type="checkbox"
                 checked={todo.completed}
                 onChange={() => toggleComplete(todo.id, todo.completed)}
-                style={{ marginRight: "10px", cursor: "pointer" }}
+                className="todo-checkbox"
               />
 
               {/* Title (editable or display) */}
@@ -146,80 +127,55 @@ function App() {
                     if (e.key === "Enter") saveEdit(todo.id);
                     if (e.key === "Escape") cancelEdit();
                   }}
-                  style={{
-                    flex: 1,
-                    padding: "4px",
-                    fontSize: "14px",
-                    marginRight: "10px",
-                  }}
+                  className="input-text input-edit-todo"
                   autoFocus
                 />
               ) : (
                 <span
-                  style={{
-                    flex: 1,
-                    textDecoration: todo.completed ? "line-through" : "none",
-                    color: todo.completed ? "#999" : "#000",
-                  }}
+                  className={
+                    todo.completed
+                      ? "todo-title todo-title-completed"
+                      : "todo-title"
+                  }
                 >
                   {todo.title}
                 </span>
               )}
 
               {/* Action buttons */}
-              {editingId === todo.id ? (
-                <>
-                  <button
-                    onClick={() => saveEdit(todo.id)}
-                    style={{
-                      padding: "4px 8px",
-                      marginRight: "4px",
-                      fontSize: "12px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Save
-                  </button>
-                  <button
-                    onClick={cancelEdit}
-                    style={{
-                      padding: "4px 8px",
-                      fontSize: "12px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Cancel
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    onClick={() => startEdit(todo)}
-                    style={{
-                      padding: "4px 8px",
-                      marginRight: "4px",
-                      fontSize: "12px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Edit
-                  </button>
-                  <button
-                    onClick={() => deleteTodo(todo.id)}
-                    style={{
-                      padding: "4px 8px",
-                      fontSize: "12px",
-                      cursor: "pointer",
-                      backgroundColor: "#ff4444",
-                      color: "white",
-                      border: "none",
-                      borderRadius: "3px",
-                    }}
-                  >
-                    Delete
-                  </button>
-                </>
-              )}
+              <div className="todo-actions">
+                {editingId === todo.id ? (
+                  <>
+                    <button
+                      onClick={() => saveEdit(todo.id)}
+                      className="btn btn-success btn-small"
+                    >
+                      Save
+                    </button>
+                    <button
+                      onClick={cancelEdit}
+                      className="btn btn-secondary btn-small"
+                    >
+                      Cancel
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => startEdit(todo)}
+                      className="btn btn-secondary btn-small"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => deleteTodo(todo.id)}
+                      className="btn btn-danger btn-small"
+                    >
+                      Delete
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
           ))
         )}

@@ -12,3 +12,5 @@
 # Node
 dist/
 node_modules/
+
+.playwright-mcp/
