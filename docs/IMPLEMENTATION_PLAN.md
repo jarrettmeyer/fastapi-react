@@ -50,13 +50,13 @@ Below is the step-by-step implementation plan. Each task is designed to be execu
 
 ### Phase 5: Documentation & Testing
 
-- [ ] Update [`README.md`](README.md) with setup instructions
-- [ ] Add local development instructions to README
-- [ ] Add container build instructions to README
-- [ ] Add podman-compose instructions to README
-- [ ] Test local development workflow (backend + frontend separately)
-- [ ] Test container build with podman
-- [ ] Test deployment with compose
+- [x] Update [`README.md`](README.md) with setup instructions
+- [x] Add local development instructions to README
+- [x] Add container build instructions to README
+- [x] Add podman-compose instructions to README
+- [x] Test local development workflow (backend + frontend separately)
+- [x] Test container build with podman
+- [x] Test deployment with compose
 
 ## Detailed Implementation Guide
 
@@ -315,27 +315,27 @@ Thumbs.db
 ## Testing Checklist
 
 ### Local Development Testing
-- [ ] Backend runs on port 8000
-- [ ] Frontend runs on port 5173
-- [ ] API calls work through Vite proxy
-- [ ] CRUD operations work correctly
-- [ ] Database persists between backend restarts
+- [x] Backend runs on port 8000
+- [x] Frontend runs on port 5173
+- [x] API calls work through Vite proxy
+- [x] CRUD operations work correctly
+- [x] Database persists between backend restarts
 
 ### Container Testing
-- [ ] Container builds successfully
-- [ ] Container runs without errors
-- [ ] App accessible at http://localhost:8000
-- [ ] Static files served correctly
-- [ ] API endpoints work
-- [ ] Database persists (via volume mount)
+- [x] Container builds successfully
+- [x] Container runs without errors
+- [x] App accessible at http://localhost:8000
+- [x] Static files served correctly
+- [x] API endpoints work
+- [x] Database persists (via volume mount)
 
 ### Functionality Testing
-- [ ] Can create new todos
-- [ ] Can mark todos as complete/incomplete
-- [ ] Can edit todo titles
-- [ ] Can delete todos
-- [ ] UI updates immediately after operations
-- [ ] Page reload preserves data
+- [x] Can create new todos
+- [x] Can mark todos as complete/incomplete
+- [x] Can edit todo titles
+- [x] Can delete todos
+- [x] UI updates immediately after operations
+- [x] Page reload preserves data
 
 ## Success Criteria
 
