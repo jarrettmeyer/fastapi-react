@@ -1,76 +1,47 @@
 import { useState } from "react";
-import type { Todo, TodoCreate, TodoUpdate } from "./types";
-import { useFetchTodos } from "./hooks/useFetchTodos";
+import type { TodoResponse } from "./types";
+import { useTodos } from "./hooks/useTodos";
 import "./App.css";
 
 function App() {
-  const { todos, setTodos, loading, error } = useFetchTodos();
+  const { todos, loading, error, createTodo, updateTodo, deleteTodo, toggleComplete } = useTodos();
   const [newTodoTitle, setNewTodoTitle] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editTitle, setEditTitle] = useState("");
 
   // Create new todo
-  const createTodo = async () => {
+  const handleCreateTodo = async () => {
     if (!newTodoTitle.trim()) return;
 
     try {
-      const todoData: TodoCreate = { title: newTodoTitle.trim() };
-      const response = await fetch("/api/todos", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(todoData),
-      });
-      const newTodo = await response.json();
-      setTodos([newTodo, ...todos]);
+      await createTodo(newTodoTitle);
       setNewTodoTitle("");
     } catch (error) {
       console.error("Error creating todo:", error);
     }
   };
 
-  // Update todo
-  const updateTodo = async (id: number, updates: TodoUpdate) => {
-    try {
-      const response = await fetch(`/api/todos/${id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updates),
-      });
-      const updatedTodo = await response.json();
-      setTodos(todos.map((todo) => (todo.id === id ? updatedTodo : todo)));
-    } catch (error) {
-      console.error("Error updating todo:", error);
-    }
-  };
-
-  // Delete todo
-  const deleteTodo = async (id: number) => {
-    try {
-      await fetch(`/api/todos/${id}`, { method: "DELETE" });
-      setTodos(todos.filter((todo) => todo.id !== id));
-    } catch (error) {
-      console.error("Error deleting todo:", error);
-    }
-  };
-
-  // Toggle complete status
-  const toggleComplete = (id: number, completed: boolean) => {
-    updateTodo(id, { completed: !completed });
-  };
-
   // Start editing
-  const startEdit = (todo: Todo) => {
+  const startEdit = (todo: TodoResponse) => {
     setEditingId(todo.id);
     setEditTitle(todo.title);
   };
 
   // Save edit
-  const saveEdit = (id: number) => {
-    if (editTitle.trim()) {
-      updateTodo(id, { title: editTitle.trim() });
+  const saveEdit = async (id: number) => {
+    if (!editTitle.trim()) {
+      setEditingId(null);
+      setEditTitle("");
+      return;
     }
-    setEditingId(null);
-    setEditTitle("");
+
+    try {
+      await updateTodo(id, { title: editTitle.trim() });
+      setEditingId(null);
+      setEditTitle("");
+    } catch (error) {
+      console.error("Error updating todo:", error);
+    }
   };
 
   // Cancel edit
@@ -89,11 +60,11 @@ function App() {
           type="text"
           value={newTodoTitle}
           onChange={(e) => setNewTodoTitle(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && createTodo()}
+          onKeyDown={(e) => e.key === "Enter" && handleCreateTodo()}
           placeholder="Enter new todo..."
           className="input-text input-new-todo"
         />
-        <button onClick={createTodo} className="btn btn-primary">
+        <button onClick={handleCreateTodo} className="btn btn-primary">
           Add
         </button>
       </div>
@@ -113,7 +84,13 @@ function App() {
               <input
                 type="checkbox"
                 checked={todo.completed}
-                onChange={() => toggleComplete(todo.id, todo.completed)}
+                onChange={async () => {
+                  try {
+                    await toggleComplete(todo.id, todo.completed);
+                  } catch (error) {
+                    console.error("Error toggling todo:", error);
+                  }
+                }}
                 className="todo-checkbox"
               />
 
@@ -168,7 +145,13 @@ function App() {
                       Edit
                     </button>
                     <button
-                      onClick={() => deleteTodo(todo.id)}
+                      onClick={async () => {
+                        try {
+                          await deleteTodo(todo.id);
+                        } catch (error) {
+                          console.error("Error deleting todo:", error);
+                        }
+                      }}
                       className="btn btn-danger btn-small"
                     >
                       Delete

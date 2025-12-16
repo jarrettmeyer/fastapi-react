@@ -1,4 +1,4 @@
-export interface Todo {
+export interface TodoResponse {
   id: number;
   title: string;
   completed: boolean;
@@ -6,11 +6,11 @@ export interface Todo {
   updated_at: string;
 }
 
-export interface TodoCreate {
+export interface CreateTodoRequest {
   title: string;
 }
 
-export interface TodoUpdate {
+export interface UpdateTodoRequest {
   title?: string;
   completed?: boolean;
 }
