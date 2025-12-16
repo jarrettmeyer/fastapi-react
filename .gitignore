@@ -8,3 +8,7 @@
 
 # SQLite
 *.db
+
+# Node
+dist/
+node_modules/

@@ -6,33 +6,33 @@ Below is the step-by-step implementation plan. Each task is designed to be execu
 
 ### Phase 1: Backend Setup
 
-- [ ] Create virtual environment with `uv venv` in [`server/`](server/) directory
-- [ ] Initialize uv project with `uv init` (creates pyproject.toml)
-- [ ] Add Python dependencies with `uv add fastapi uvicorn[standard] pydantic ruff`
-- [ ] Configure ruff in [`server/pyproject.toml`](server/pyproject.toml) or [`server/ruff.toml`](server/ruff.toml)
-- [ ] Create [`server/main.py`](server/main.py) with typed async FastAPI app skeleton
-- [ ] Implement async SQLite database initialization in [`server/main.py`](server/main.py) with aiosqlite
-- [ ] Implement async GET `/api/todos` endpoint to list all todos
-- [ ] Implement async POST `/api/todos` endpoint to create a new todo
-- [ ] Implement async PUT `/api/todos/{id}` endpoint to update a todo
-- [ ] Implement async DELETE `/api/todos/{id}` endpoint to delete a todo
-- [ ] Implement async GET `/api/health` endpoint for health checks
-- [ ] Configure CORS middleware in [`server/main.py`](server/main.py)
-- [ ] Configure static file serving for React build in [`server/main.py`](server/main.py)
-- [ ] Run `ruff check` and `ruff format` to ensure code quality
+- [x] Create virtual environment with `uv venv` in [`server/`](server/) directory
+- [x] Initialize uv project with `uv init` (creates pyproject.toml)
+- [x] Add Python dependencies with `uv add fastapi uvicorn[standard] pydantic ruff`
+- [x] Configure ruff in [`server/pyproject.toml`](server/pyproject.toml) or [`server/ruff.toml`](server/ruff.toml)
+- [x] Create [`server/main.py`](server/main.py) with typed async FastAPI app skeleton
+- [x] Implement async SQLite database initialization in [`server/main.py`](server/main.py) with aiosqlite
+- [x] Implement async GET `/api/todos` endpoint to list all todos
+- [x] Implement async POST `/api/todos` endpoint to create a new todo
+- [x] Implement async PUT `/api/todos/{id}` endpoint to update a todo
+- [x] Implement async DELETE `/api/todos/{id}` endpoint to delete a todo
+- [x] Implement async GET `/api/health` endpoint for health checks
+- [x] Configure CORS middleware in [`server/main.py`](server/main.py)
+- [x] Configure static file serving for React build in [`server/main.py`](server/main.py)
+- [x] Run `ruff check` and `ruff format` to ensure code quality
 
 ### Phase 2: Frontend Setup
 
-- [ ] Initialize Vite + React + TypeScript project in [`client/`](client/) directory
-- [ ] Create [`client/src/types.ts`](client/src/types.ts) with Todo interface
-- [ ] Create [`client/src/App.tsx`](client/src/App.tsx) with main component structure
-- [ ] Implement todo list display in [`App.tsx`](client/src/App.tsx)
-- [ ] Implement add todo form in [`App.tsx`](client/src/App.tsx)
-- [ ] Implement edit todo functionality in [`App.tsx`](client/src/App.tsx)
-- [ ] Implement delete todo functionality in [`App.tsx`](client/src/App.tsx)
-- [ ] Implement toggle complete functionality in [`App.tsx`](client/src/App.tsx)
-- [ ] Add minimal CSS styling in [`App.tsx`](client/src/App.tsx)
-- [ ] Configure Vite proxy for development API calls in [`client/vite.config.ts`](client/vite.config.ts)
+- [x] Initialize Vite + React + TypeScript project in [`client/`](client/) directory
+- [x] Create [`client/src/types.ts`](client/src/types.ts) with Todo interface
+- [x] Create [`client/src/App.tsx`](client/src/App.tsx) with main component structure
+- [x] Implement todo list display in [`App.tsx`](client/src/App.tsx)
+- [x] Implement add todo form in [`App.tsx`](client/src/App.tsx)
+- [x] Implement edit todo functionality in [`App.tsx`](client/src/App.tsx)
+- [x] Implement delete todo functionality in [`App.tsx`](client/src/App.tsx)
+- [x] Implement toggle complete functionality in [`App.tsx`](client/src/App.tsx)
+- [x] Add minimal CSS styling in [`App.tsx`](client/src/App.tsx)
+- [x] Configure Vite proxy for development API calls in [`client/vite.config.ts`](client/vite.config.ts)
 
 ### Phase 3: Configuration Files
 
