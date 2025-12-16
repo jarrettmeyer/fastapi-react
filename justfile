@@ -1,11 +1,18 @@
 [working-directory: 'client']
-build-client: lint-client
+build-client:
+    npm run lint
     npm run build
 
 
+[working-directory: 'server']
+check-server:
+    ruff check .
+    ruff format .
+
+
 [working-directory: 'client']
-lint-client:
-    npm run lint
+run-client:
+    npm run dev
 
 
 [working-directory: 'server']
