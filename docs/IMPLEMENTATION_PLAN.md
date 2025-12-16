@@ -43,10 +43,10 @@ Below is the step-by-step implementation plan. Each task is designed to be execu
 
 ### Phase 4: Containerization
 
-- [ ] Write [`Containerfile`](Containerfile) with multi-stage build (Node.js + Python)
-- [ ] Create [`compose.yaml`](compose.yaml) with service configuration
-- [ ] Ensure Containerfile copies frontend build to static directory
-- [ ] Ensure Containerfile sets correct working directory and command
+- [x] Write [`Containerfile`](Containerfile) with multi-stage build (Node.js + Python)
+- [x] Create [`compose.yaml`](compose.yaml) with service configuration
+- [x] Ensure Containerfile copies frontend build to static directory
+- [x] Ensure Containerfile sets correct working directory and command
 
 ### Phase 5: Documentation & Testing
 
