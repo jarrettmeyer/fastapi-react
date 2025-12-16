@@ -36,10 +36,10 @@ Below is the step-by-step implementation plan. Each task is designed to be execu
 
 ### Phase 3: Configuration Files
 
-- [ ] Update [`.gitignore`](.gitignore) to exclude node_modules, dist, __pycache__, *.db, etc.
-- [ ] Create [`client/package.json`](client/package.json) with dependencies and scripts
-- [ ] Create [`client/tsconfig.json`](client/tsconfig.json) for TypeScript configuration
-- [ ] Create [`client/index.html`](client/index.html) as the HTML entry point
+- [x] Update [`.gitignore`](.gitignore) to exclude node_modules, dist, __pycache__, *.db, etc.
+- [x] Create [`client/package.json`](client/package.json) with dependencies and scripts
+- [x] Create [`client/tsconfig.json`](client/tsconfig.json) for TypeScript configuration
+- [x] Create [`client/index.html`](client/index.html) as the HTML entry point
 
 ### Phase 4: Containerization
 
