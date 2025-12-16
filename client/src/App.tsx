@@ -1,22 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Todo, TodoCreate, TodoUpdate } from "./types";
+import { useFetchTodos } from "./hooks/useFetchTodos";
 
 function App() {
-  const [todos, setTodos] = useState<Todo[]>([]);
+  const { todos, setTodos, loading, error } = useFetchTodos();
   const [newTodoTitle, setNewTodoTitle] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editTitle, setEditTitle] = useState("");
-
-  // Fetch all todos
-  const fetchTodos = async () => {
-    try {
-      const response = await fetch("/api/todos");
-      const data = await response.json();
-      setTodos(data);
-    } catch (error) {
-      console.error("Error fetching todos:", error);
-    }
-  };
 
   // Create new todo
   const createTodo = async () => {
@@ -88,12 +78,6 @@ function App() {
     setEditTitle("");
   };
 
-  // Fetch todos on mount
-  useEffect(() => {
-    void fetchTodos();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   return (
     <div style={{ maxWidth: "600px", margin: "0 auto", padding: "20px" }}>
       <h1>Todo List</h1>
@@ -127,7 +111,9 @@ function App() {
 
       {/* Todo list */}
       <div>
-        {todos.length === 0 ? (
+        {loading && <p>Loading todos...</p>}
+        {error && <p style={{ color: "red" }}>Error: {error.message}</p>}
+        {!loading && todos.length === 0 ? (
           <p style={{ color: "#666" }}>No todos yet. Add one above!</p>
         ) : (
           todos.map((todo) => (
