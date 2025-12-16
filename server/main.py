@@ -7,23 +7,37 @@ import aiosqlite
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
 
 # Database configuration
 DB_PATH = Path(__file__).parent / "todos.db"
 
 
 # Pydantic models
-class TodoCreate(BaseModel):
-    title: str
+class CreateTodoRequest(BaseModel):
+    title: str = Field(..., min_length=1)
+
+    @field_validator("title")
+    @classmethod
+    def title_required(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("Title cannot be empty or whitespace-only")
+        return v.strip()
 
 
-class TodoUpdate(BaseModel):
-    title: str | None = None
+class UpdateTodoRequest(BaseModel):
+    title: str | None = Field(None, min_length=1)
     completed: bool | None = None
 
+    @field_validator("title")
+    @classmethod
+    def title_required(cls, v: str | None) -> str | None:
+        if v is not None and not v.strip():
+            raise ValueError("Title cannot be empty or whitespace-only")
+        return v.strip() if v is not None else None
 
-class Todo(BaseModel):
+
+class TodoResponse(BaseModel):
     id: int
     title: str
     completed: bool
@@ -76,8 +90,8 @@ async def health_check() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/api/todos", response_model=list[Todo])
-async def get_todos() -> list[Todo]:
+@app.get("/api/todos", response_model=list[TodoResponse])
+async def get_todos() -> list[TodoResponse]:
     """Get all todos"""
     async with aiosqlite.connect(DB_PATH) as db:
         db.row_factory = aiosqlite.Row
@@ -87,7 +101,7 @@ async def get_todos() -> list[Todo]:
         )
         rows = await cursor.fetchall()
         return [
-            Todo(
+            TodoResponse(
                 id=row["id"],
                 title=row["title"],
                 completed=bool(row["completed"]),
@@ -98,15 +112,15 @@ async def get_todos() -> list[Todo]:
         ]
 
 
-@app.post("/api/todos", response_model=Todo, status_code=201)
-async def create_todo(todo: TodoCreate) -> Todo:
+@app.post("/api/todos", response_model=TodoResponse, status_code=201)
+async def create_todo(model: CreateTodoRequest) -> TodoResponse:
     """Create a new todo"""
     now = datetime.now(UTC).isoformat()
 
     async with aiosqlite.connect(DB_PATH) as db:
         cursor = await db.execute(
             "INSERT INTO todos (title, completed, created_at, updated_at) VALUES (?, 0, ?, ?)",
-            (todo.title, now, now),
+            (model.title, now, now),
         )
         await db.commit()
         todo_id = cursor.lastrowid
@@ -122,7 +136,7 @@ async def create_todo(todo: TodoCreate) -> Todo:
         if not row:
             raise HTTPException(status_code=500, detail="Failed to create todo")
 
-        return Todo(
+        return TodoResponse(
             id=row["id"],
             title=row["title"],
             completed=bool(row["completed"]),
@@ -131,8 +145,8 @@ async def create_todo(todo: TodoCreate) -> Todo:
         )
 
 
-@app.put("/api/todos/{todo_id}", response_model=Todo)
-async def update_todo(todo_id: int, todo_update: TodoUpdate) -> Todo:
+@app.put("/api/todos/{todo_id}", response_model=TodoResponse)
+async def update_todo(todo_id: int, model: UpdateTodoRequest) -> TodoResponse:
     """Update a todo"""
     async with aiosqlite.connect(DB_PATH) as db:
         # Check if todo exists
@@ -144,13 +158,13 @@ async def update_todo(todo_id: int, todo_update: TodoUpdate) -> Todo:
         updates: list[str] = []
         params: list[str | int] = []
 
-        if todo_update.title is not None:
+        if model.title is not None:
             updates.append("title = ?")
-            params.append(todo_update.title)
+            params.append(model.title)
 
-        if todo_update.completed is not None:
+        if model.completed is not None:
             updates.append("completed = ?")
-            params.append(1 if todo_update.completed else 0)
+            params.append(1 if model.completed else 0)
 
         if not updates:
             raise HTTPException(status_code=400, detail="No fields to update")
@@ -176,7 +190,7 @@ async def update_todo(todo_id: int, todo_update: TodoUpdate) -> Todo:
         if not row:
             raise HTTPException(status_code=500, detail="Failed to fetch updated todo")
 
-        return Todo(
+        return TodoResponse(
             id=row["id"],
             title=row["title"],
             completed=bool(row["completed"]),
